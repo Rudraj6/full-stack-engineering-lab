@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Job Application Counter</h1>
+    <p id="ApplicationCount">Applications: 0</p>
+    <button id="ApplyBtn">Apply</button>
+    
+<script>
+let Applications =0;
+const countElement = document.getElementById("ApplicationCount");
+
+const button = document.getElementById("ApplyBtn");
+
+button.addEventListener("click", function() {
+applications++;
+countElement.textContent = "Applications: " + applications;
+});
+</script>
+</body>
+</html> 

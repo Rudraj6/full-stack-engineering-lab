@@ -1,0 +1,175 @@
+
+.m09-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 24px;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.m09-header {
+  background: #172554;
+  color: white;
+  padding: 35px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.m09-header h1 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.m09-label {
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.m09-progress {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #475569;
+}
+
+.m09-section {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.m09-section h2 {
+  color: #1d4ed8;
+  border-bottom: 2px solid #dbeafe;
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+.m09-section h3 {
+  margin-top: 24px;
+  color: #334155;
+}
+
+.m09-section li {
+  margin-bottom: 7px;
+}
+
+.m09-code-section {
+  margin: 20px 0;
+}
+
+.m09-code-section pre {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 18px;
+  border-radius: 9px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.m09-code-section code {
+  font-family: Consolas, monospace;
+}
+
+.m09-note {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+
+.m09-table-wrapper {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.m09-table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 400px;
+}
+
+.m09-table-wrapper th,
+.m09-table-wrapper td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #e5e7eb;
+}
+
+.m09-table-wrapper th {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.m09-mistake {
+  padding: 15px;
+  margin: 15px 0;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  border-radius: 8px;
+}
+
+.m09-mistake .m09-code-section {
+  margin-bottom: 5px;
+}
+
+.m09-question {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 15px 0;
+}
+
+.m09-question:last-child {
+  border-bottom: none;
+}
+
+.m09-question strong {
+  color: #1d4ed8;
+}
+
+.m09-footer {
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+
+.m09-footer h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .m09-container {
+    padding: 12px;
+    margin: 10px auto;
+  }
+
+  .m09-header,
+  .m09-section {
+    padding: 18px;
+  }
+
+  .m09-header h1 {
+    font-size: 25px;
+  }
+
+  .m09-progress {
+    flex-direction: column;
+  }
+
+  .m09-code-section pre {
+    font-size: 12px;
+  }
+}

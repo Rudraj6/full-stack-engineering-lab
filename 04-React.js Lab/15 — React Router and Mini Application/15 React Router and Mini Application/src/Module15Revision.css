@@ -1,0 +1,124 @@
+
+.module15-revision {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  color: #202938;
+  font-family: Arial, sans-serif;
+}
+
+.revision-header {
+  padding: 32px;
+  margin-bottom: 32px;
+  border-radius: 14px;
+  background: #172554;
+  color: white;
+}
+
+.revision-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #bfdbfe;
+}
+
+.revision-header h1 {
+  margin: 12px 0;
+  font-size: 32px;
+}
+
+.revision-header p {
+  line-height: 1.6;
+}
+
+.revision-progress {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: #1e40af;
+  font-size: 13px;
+}
+
+.revision-section {
+  margin: 36px 0;
+}
+
+.revision-section > h2 {
+  margin-bottom: 20px;
+}
+
+.revision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.revision-card,
+.interview-card {
+  padding: 22px;
+  border: 1px solid #dbe2ea;
+  border-radius: 12px;
+  background: white;
+}
+
+.revision-card h3,
+.interview-card h3 {
+  margin-top: 0;
+  color: #1d4ed8;
+}
+
+.revision-card ul {
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+.revision-card pre {
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: 8px;
+  background: #111827;
+  color: #e5e7eb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.revision-card code {
+  font-family: Consolas, monospace;
+  white-space: pre;
+}
+
+.interview-card {
+  margin-bottom: 14px;
+}
+
+.interview-card p {
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.revision-footer {
+  margin-top: 40px;
+  padding: 28px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.revision-footer p {
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .revision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .revision-header {
+    padding: 24px;
+  }
+
+  .revision-header h1 {
+    font-size: 25px;
+  }
+}

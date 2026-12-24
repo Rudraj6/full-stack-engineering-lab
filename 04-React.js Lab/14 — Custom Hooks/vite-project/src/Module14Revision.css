@@ -1,0 +1,96 @@
+.m14-page {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 28px 18px;
+  color: #20242c;
+  font-family: Arial, sans-serif;
+}
+
+
+.m14-header {
+padding: 30px;
+margin-bottom: 22px;
+border-radius: 14px;
+background: #172554;
+color: white;
+}
+
+.m14-header h1 {
+margin: 12px 0;
+}
+
+.m14-badge {
+display: inline-block;
+margin-top: 12px;
+padding: 7px 12px;
+border-radius: 20px;
+background: #166534;
+color: white;
+}
+
+.m14-card {
+padding: 22px;
+margin-bottom: 18px;
+border: 1px solid #dce1e8;
+border-radius: 12px;
+background: white;
+}
+
+.m14-card h2 {
+margin-top: 0;
+font-size: 20px;
+}
+
+.m14-code {
+overflow-x: auto;
+padding: 18px;
+border-radius: 9px;
+background: #111827;
+color: #e5e7eb;
+font-size: 13px;
+line-height: 1.6;
+white-space: pre;
+}
+
+.m14-flow {
+display: grid;
+gap: 14px;
+text-align: center;
+}
+
+.m14-flow > div:first-child,
+.m14-branches > div {
+padding: 14px;
+border: 1px solid #bfdbfe;
+border-radius: 8px;
+background: #eff6ff;
+font-weight: 600;
+}
+
+.m14-branches {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+
+.m14-footer {
+padding: 25px;
+border-radius: 12px;
+background: #f0fdf4;
+text-align: center;
+}
+
+@media (max-width: 600px) {
+.m14-page {
+padding: 14px 10px;
+}
+
+.m14-header,
+.m14-card {
+padding: 18px;
+}
+
+.m14-branches {
+grid-template-columns: 1fr;
+}
+}

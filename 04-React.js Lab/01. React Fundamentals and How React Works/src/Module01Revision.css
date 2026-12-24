@@ -1,0 +1,147 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.revision-page {
+  min-height: 100vh;
+  padding: 32px 20px;
+  background: #111827;
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+}
+
+.revision-header,
+.revision-section,
+.revision-card,
+.revision-footer {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto 24px;
+}
+
+.revision-header {
+  padding: 35px 25px;
+  text-align: center;
+  background: #1f2937;
+  border-radius: 14px;
+}
+
+.revision-label {
+  color: #60a5fa;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.revision-header h1 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.revision-header h2 {
+  color: #93c5fd;
+  font-size: 22px;
+}
+
+.completion-status {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 16px;
+  background: #14532d;
+  color: #bbf7d0;
+  border-radius: 8px;
+}
+
+.revision-section,
+.revision-card,
+.revision-footer {
+  padding: 25px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+}
+
+.revision-card h2,
+.revision-section h2 {
+  color: #93c5fd;
+  margin-top: 0;
+}
+
+.revision-card h3 {
+  color: #fbbf24;
+  margin-top: 22px;
+}
+
+.revision-card li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.revision-card p,
+.revision-section p {
+  line-height: 1.7;
+}
+
+.revision-card pre {
+  padding: 18px;
+  overflow-x: auto;
+  background: #030712;
+  border-radius: 8px;
+  border: 1px solid #374151;
+}
+
+.revision-card code {
+  color: #a7f3d0;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.term-row,
+.question-row {
+  padding: 15px 0;
+  border-bottom: 1px solid #374151;
+}
+
+.term-row strong {
+  color: #fbbf24;
+}
+
+.term-row p,
+.question-row p {
+  margin-bottom: 0;
+}
+
+.question-row h3 {
+  color: #93c5fd;
+}
+
+.revision-footer {
+  text-align: center;
+  border-color: #2563eb;
+}
+
+.revision-footer h2 {
+  color: #86efac;
+}
+
+@media (max-width: 600px) {
+  .revision-page {
+    padding: 16px 10px;
+  }
+
+  .revision-header h1 {
+    font-size: 28px;
+  }
+
+  .revision-header h2 {
+    font-size: 18px;
+  }
+
+  .revision-card,
+  .revision-section,
+  .revision-footer {
+    padding: 18px;
+  }
+}

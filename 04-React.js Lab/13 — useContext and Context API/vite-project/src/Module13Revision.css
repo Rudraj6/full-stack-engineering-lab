@@ -1,0 +1,112 @@
+
+.m13-page {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 28px 18px;
+  color: #20242c;
+  font-family: Arial, sans-serif;
+}
+
+.m13-header {
+  padding: 30px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: #172554;
+  color: white;
+}
+
+.m13-header h1 {
+  margin: 12px 0;
+}
+
+.m13-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #166534;
+  color: white;
+}
+
+.m13-card {
+  margin-bottom: 18px;
+  padding: 22px;
+  border: 1px solid #dce1e8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.m13-card h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.m13-code {
+  overflow-x: auto;
+  padding: 18px;
+  border-radius: 9px;
+  background: #111827;
+  color: #e5e7eb;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.m13-tree {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  text-align: center;
+}
+
+.m13-tree div {
+  padding: 13px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  font-weight: 600;
+}
+
+.m13-note {
+  padding: 12px;
+  border-left: 4px solid #2563eb;
+  background: #eff6ff;
+}
+
+.m13-table-wrap {
+  overflow-x: auto;
+}
+
+.m13-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.m13-table th,
+.m13-table td {
+  padding: 12px;
+  border: 1px solid #dce1e8;
+  text-align: left;
+}
+
+.m13-table th {
+  background: #eff6ff;
+}
+
+.m13-footer {
+  padding: 25px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .m13-page {
+    padding: 14px 10px;
+  }
+
+  .m13-header,
+  .m13-card {
+    padding: 18px;
+  }
+}
