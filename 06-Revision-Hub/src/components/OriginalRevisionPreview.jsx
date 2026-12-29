@@ -62,6 +62,23 @@ function Title({ source }) {
   return match?.[1] || "Revision summary";
 }
 
+function codeLanguage(code) {
+  if (/npm run|npm install/.test(code)) return "bash";
+  if (/<[A-Za-z][\s\S]*>/.test(code)) return "jsx";
+  return "javascript";
+}
+
+function codeIdea(code) {
+  const components = [...code.matchAll(/(?:function|const|let)\s+([A-Z]\w*)\s*(?:\(|=)/g)].map((match) => match[1]);
+  const hasJsx = /<[A-Za-z][\s\S]*>/.test(code);
+  const parts = [];
+  if (/document\.getElementById|addEventListener/.test(code)) parts.push("Pehla hissa browser DOM ko directly select/update karta hai.");
+  if (components.length) parts.push(`${components.join(", ")} ${components.length === 1 ? "component" : "components"} UI ke alag reusable parts define karte hain.`);
+  if (hasJsx) parts.push("JSX tags component ka returned UI batate hain; React us description ko screen par render karta hai.");
+  if (/export\s+default/.test(code)) parts.push("export default se doosri file is component ko import karke use kar sakti hai.");
+  return parts.join(" ") || "Is snippet ko run karke is topic ka syntax aur execution flow observe karo.";
+}
+
 export default function OriginalRevisionPreview({ source }) {
   const data = useMemo(() => ({ topics: readTopics(source), terms: readArray(source, "keyTerms"), questions: readArray(source, "interviewQuestions"), summary: summary(source) }), [source]);
   return <div className="original-revision-preview">
@@ -70,7 +87,7 @@ export default function OriginalRevisionPreview({ source }) {
       <h2>{topic.title || `Topic ${index + 1}`}</h2>
       {topic.explanation && <p className="original-topic-explanation">{topic.explanation}</p>}
       {topic.points?.length > 0 && <><h3>Important points</h3><ul>{topic.points.map((point, i) => <li key={i}>{point}</li>)}</ul></>}
-      {topic.code && <><h3>Code example</h3><SyntaxHighlighter language="jsx" style={oneDark} customStyle={{ borderRadius: 9, fontSize: 13, lineHeight: 1.65 }}>{topic.code}</SyntaxHighlighter></>}
+      {topic.code && <><h3>Code example</h3><SyntaxHighlighter language={codeLanguage(topic.code)} style={oneDark} customStyle={{ borderRadius: 9, fontSize: 13, lineHeight: 1.65 }}>{topic.code}</SyntaxHighlighter><div className="original-code-explanation"><strong>Code ka idea</strong><p>{codeIdea(topic.code)}</p></div></>}
     </section>)}
     {data.terms.length > 0 && <section className="original-topic-card"><h2>Key terminology</h2>{data.terms.map((term, index) => <div className="original-term" key={term.term || index}><strong>{term.term}</strong><p>{term.meaning}</p></div>)}</section>}
     {data.questions.length > 0 && <section className="original-topic-card"><h2>Interview questions and answers</h2>{data.questions.map((item, index) => <div className="original-question" key={index}><h3>{index + 1}. {item.question}</h3><p>{item.answer}</p></div>)}</section>}

@@ -2216,6 +2216,17 @@ td {
   padding-left: 23px;
   line-height: 1.7;
 }
+.original-code-explanation {
+  margin-top: 12px;
+  padding: 13px 16px;
+  border-left: 3px solid #4aa982;
+  border-radius: 0 8px 8px 0;
+  background: #eff8f3;
+  line-height: 1.65;
+}
+.original-code-explanation p {
+  margin: 5px 0 0;
+}
 .original-term,
 .original-question {
   padding: 12px 0;
@@ -2245,6 +2256,9 @@ td {
 }
 :root[data-theme="dark"] .original-revision-summary {
   background: #19332b;
+}
+:root[data-theme="dark"] .original-code-explanation {
+  background: #1b342c;
 }
 .source-callout {
   display: flex;
