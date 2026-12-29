@@ -11,10 +11,33 @@ function readArray(source, name) {
   const match = source.match(new RegExp(`(?:const|let|var)\\s+${name}\\s*=\\s*\\[([\\s\\S]*?)\\n\\];`));
   if (!match) return [];
   const items = [];
-  const blocks = [...match[1].matchAll(/\{([\s\S]*?)\n\s*\}/g)];
-  for (const block of blocks) {
+  const blocks = [];
+  let start = -1;
+  let depth = 0;
+  let quote = "";
+  let escaped = false;
+  for (let i = 0; i < match[1].length; i += 1) {
+    const char = match[1][i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === quote) quote = "";
+      continue;
+    }
+    if (char === "'" || char === '"' || char === "`") {
+      quote = char;
+      continue;
+    }
+    if (char === "{") {
+      if (depth === 0) start = i + 1;
+      depth += 1;
+    } else if (char === "}" && depth > 0) {
+      depth -= 1;
+      if (depth === 0 && start >= 0) blocks.push(match[1].slice(start, i));
+    }
+  }
+  for (const text of blocks) {
     const fields = {};
-    const text = block[1];
     for (const key of ["title", "explanation", "term", "meaning", "question", "answer"]) {
       const field = text.match(new RegExp(`${key}\\s*:\\s*([\\s\\S]*?)(?=,\\s*\\w+\\s*:|$)`));
       if (field) {
@@ -35,13 +58,26 @@ function readArray(source, name) {
   return items;
 }
 
+function readExampleObject(source) {
+  const declaration = source.match(/(?:const|let|var)\s+examples\s*=\s*\{/);
+  if (!declaration) return [];
+  const start = declaration.index + declaration[0].length;
+  const items = [];
+  const pattern = /([A-Za-z]\w*)\s*:\s*(?:String\.raw)?`([\s\S]*?)`/g;
+  for (const match of source.slice(start).matchAll(pattern)) {
+    if (/^\s*};/.test(source.slice(start + match.index + match[0].length))) break;
+    items.push({ title: match[1].replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()), code: match[2] });
+  }
+  return items;
+}
+
 function readTopics(source) {
   const named = readArray(source, "topics");
   if (named.length) return named;
   const revisionTopics = readArray(source, "revisionTopics");
   if (revisionTopics.length) return revisionTopics;
   const sections = [...source.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
-  return sections.map((match) => {
+  const sectionTopics = sections.map((match) => {
     const body = match[1];
     const title = body.match(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/)?.[1]?.replace(/<[^>]+>/g, "").trim();
     const explanation = body.match(/<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1]?.replace(/<[^>]+>/g, "").trim();
@@ -49,6 +85,8 @@ function readTopics(source) {
     if (!title || title === "Composition map") return null;
     return { title, explanation, points };
   }).filter(Boolean);
+  if (sectionTopics.length) return sectionTopics;
+  return readExampleObject(source);
 }
 
 function summary(source) {
@@ -80,7 +118,7 @@ function codeIdea(code) {
 }
 
 export default function OriginalRevisionPreview({ source }) {
-  const data = useMemo(() => ({ topics: readTopics(source), terms: readArray(source, "keyTerms"), questions: readArray(source, "interviewQuestions"), summary: summary(source) }), [source]);
+  const data = useMemo(() => ({ topics: readTopics(source), examples: readExampleObject(source), terms: readArray(source, "keyTerms"), questions: readArray(source, "interviewQuestions"), summary: summary(source) }), [source]);
   return <div className="original-revision-preview">
     <header className="original-revision-header"><span>MODULE REVISION · HINGLISH SUPPORT ABOVE</span><h2><Title source={source} /></h2><p>Topic-wise explanation, important points aur code examples ko jaldi revise karo.</p></header>
     {data.topics.map((topic, index) => <section className="original-topic-card" key={`${topic.title}-${index}`}>
@@ -89,6 +127,7 @@ export default function OriginalRevisionPreview({ source }) {
       {topic.points?.length > 0 && <><h3>Important points</h3><ul>{topic.points.map((point, i) => <li key={i}>{point}</li>)}</ul></>}
       {topic.code && <><h3>Code example</h3><SyntaxHighlighter language={codeLanguage(topic.code)} style={oneDark} customStyle={{ borderRadius: 9, fontSize: 13, lineHeight: 1.65 }}>{topic.code}</SyntaxHighlighter><div className="original-code-explanation"><strong>Code ka idea</strong><p>{codeIdea(topic.code)}</p></div></>}
     </section>)}
+    {data.examples.length > 0 && <section className="original-topic-card"><h2>Module ke focused code examples</h2>{data.examples.map((example) => <div className="original-example" key={example.title}><h3>{example.title}</h3><SyntaxHighlighter language={codeLanguage(example.code)} style={oneDark} customStyle={{ borderRadius: 9, fontSize: 13, lineHeight: 1.65 }}>{example.code}</SyntaxHighlighter><div className="original-code-explanation"><strong>Code ka idea</strong><p>{codeIdea(example.code)}</p></div></div>)}</section>}
     {data.terms.length > 0 && <section className="original-topic-card"><h2>Key terminology</h2>{data.terms.map((term, index) => <div className="original-term" key={term.term || index}><strong>{term.term}</strong><p>{term.meaning}</p></div>)}</section>}
     {data.questions.length > 0 && <section className="original-topic-card"><h2>Interview questions and answers</h2>{data.questions.map((item, index) => <div className="original-question" key={index}><h3>{index + 1}. {item.question}</h3><p>{item.answer}</p></div>)}</section>}
     {data.summary && <footer className="original-revision-summary"><h2>Module summary</h2><p>{data.summary}</p></footer>}
