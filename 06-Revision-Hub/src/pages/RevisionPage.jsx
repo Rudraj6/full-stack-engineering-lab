@@ -32,6 +32,7 @@ SyntaxHighlighter.registerLanguage("xml", markup);
 SyntaxHighlighter.registerLanguage("css", css);
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { useHub } from "../data/HubContext.jsx";
+import OriginalRevisionPreview from "../components/OriginalRevisionPreview.jsx";
 
 function makeSlug(text) {
   return text
@@ -142,7 +143,9 @@ export default function RevisionPage() {
         return res.text();
       })
       .then((text) => {
-        if (live) setContent(text);
+        if (live) {
+          setContent(text);
+        }
       })
       .catch((e) => live && setLoadError(e.message));
     setRecent((prev) =>
@@ -151,7 +154,7 @@ export default function RevisionPage() {
     return () => {
       live = false;
     };
-  }, [contentUrl, revisionId, setRecent]);
+  }, [contentUrl, revisionId, r?.format, setRecent]);
   const headings = useMemo(() => {
     if (r?.format !== "md") return [];
     return content.split("\n").flatMap((line) => {
@@ -238,7 +241,7 @@ export default function RevisionPage() {
               {r.format === "md"
                 ? "MARKDOWN REVISION"
                 : r.format === "jsx"
-                  ? "REACT SOURCE PAGE"
+                  ? "REACT REVISION"
                   : "CODE EXAMPLE"}
             </span>
           </div>
@@ -313,15 +316,15 @@ export default function RevisionPage() {
               {content}
             </ReactMarkdown>
           </article>
+        ) : r.format === "jsx" ? (
+          <OriginalRevisionPreview source={content} />
         ) : (
           <article className="source-content">
             <div className="source-callout">
               <FileCode2 size={18} />
               <p>
-                This existing React revision page depends on its original
-                learning project. To preserve its behavior and local styles,
-                this hub presents the source as readable code instead of
-                importing it into the hub application.
+                Is code file mein standard revision sections nahi mile. Original
+                source neeche readable form mein available hai.
               </p>
             </div>
             <CodeBlock className="language-jsx">{content}</CodeBlock>
