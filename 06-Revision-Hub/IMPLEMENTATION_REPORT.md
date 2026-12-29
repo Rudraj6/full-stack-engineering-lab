@@ -8,9 +8,11 @@ A separate React/Vite single-page application lives in `06-Revision-Hub`. It use
 
 The build-time synchronizer reads the root manifest and copied **81** revision documents and JavaScript demonstrations across five tracks into the app's generated public content. It checks supported extensions, repository-relative paths, readability, and duplicates. The manifest is not treated as perfect module metadata: deterministic IDs use each full relative content path.
 
-Markdown files render as notes. Existing JSX revision pages remain untouched and are shown as syntax-highlighted source with links to their original files. JavaScript revision files are also shown as code. Manifest entries whose generated Markdown uses the shared source-list scaffold are labeled **Partial**. The report created earlier records that those notes need richer module-specific teaching explanations. CSS and Tailwind lesson files were absent from the inspected workspace.
+Markdown files render as notes and every fenced code block includes a short explanation of the operation detected in the snippet. Existing JSX revision pages remain untouched in the learning labs; the dashboard renders their topic cards and focused examples instead of displaying the entire component source. Linked lesson source files appear as separate code examples with an explanation. JavaScript revision files are shown with the same code-purpose panel. Manifest entries whose generated Markdown uses the shared source-list scaffold are labeled **Partial**. CSS and Tailwind lesson files were absent from the inspected workspace.
 
 Every module now has a short, source-aware Hinglish learning card in `src/data/revision-guides.json`: what the topic means, why it is used, a practical application, and an interview-ready answer. The synchronizer refuses to build when any manifest module lacks a guide. The card appears above the original Markdown or code so the quick explanation and deeper source material stay together.
+
+The JSX revision parser handles nested braces inside code template strings and array-based code snippets. The generated index also includes up to three readable, repository-relative lesson code examples per module where the manifest links available source files. Secret, dependency, and Git paths remain excluded.
 
 ## 3. Dashboard features
 

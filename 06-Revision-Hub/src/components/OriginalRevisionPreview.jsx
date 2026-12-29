@@ -52,21 +52,32 @@ function readArray(source, name) {
       try { fields.points = Function(`return [${pointsMatch[1]}]`)(); } catch { fields.points = []; }
     }
     const codeMatch = text.match(/code\s*:\s*`([\s\S]*?)`/);
+    const codeArrayMatch = text.match(/code\s*:\s*\[([\s\S]*?)\]\.join\(\s*["']\\n["']\s*\)/);
     if (codeMatch) fields.code = codeMatch[1];
+    else if (codeArrayMatch) {
+      const lines = [...codeArrayMatch[1].matchAll(/(?:^|,)\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*(?=,|$)/gm)].map((line) => {
+        const value = line[1];
+        if (value.startsWith('"')) {
+          try { return JSON.parse(value); } catch { return value.slice(1, -1); }
+        }
+        return value.slice(1, -1).replace(/\\n/g, "\n").replace(/\\r/g, "\r").replace(/\\t/g, "\t").replace(/\\'/g, "'").replace(/\\\\/g, "\\");
+      });
+      fields.code = lines.join("\n");
+    }
     if (Object.keys(fields).length) items.push(fields);
   }
   return items;
 }
 
 function readExampleObject(source) {
-  const declaration = source.match(/(?:const|let|var)\s+examples\s*=\s*\{/);
+  const declaration = source.match(/(?:const|let|var)\s+(?:examples|snippets)\s*=\s*\{/);
   if (!declaration) return [];
   const start = declaration.index + declaration[0].length;
   const items = [];
   const pattern = /([A-Za-z]\w*)\s*:\s*(?:String\.raw)?`([\s\S]*?)`/g;
   for (const match of source.slice(start).matchAll(pattern)) {
-    if (/^\s*};/.test(source.slice(start + match.index + match[0].length))) break;
     items.push({ title: match[1].replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()), code: match[2] });
+    if (/^\s*};/.test(source.slice(start + match.index + match[0].length))) break;
   }
   return items;
 }

@@ -107,6 +107,36 @@ function sourceModulePath(trackId, module) {
   if (!chosen) return trackMeta[trackId].sourceRoot;
   return path.posix.dirname(chosen.replaceAll("\\", "/"));
 }
+async function loadSourceExamples(trackId, revisionPath, topicTitle, sourceFiles) {
+  let candidates = sourceFiles.filter((file) => /\.(js|jsx|html|css)$/i.test(file));
+  if (trackId === "javascript") {
+    const key = canonicalTopic(topicTitle);
+    candidates = candidates.filter((file) =>
+      canonicalTopic(titleFromPath(file)) === key,
+    );
+  } else {
+    candidates = candidates.filter((file) => {
+      const name = path.posix.basename(file);
+      return file !== revisionPath &&
+        !/revision/i.test(name) &&
+        !/^(main|vite\.config|eslint\.config)/i.test(name);
+    });
+  }
+  const examples = [];
+  for (const file of candidates.slice(0, 3)) {
+    const absolute = path.resolve(repoRoot, file);
+    const relativeCheck = path.relative(repoRoot, absolute);
+    if (relativeCheck.startsWith("..") || path.isAbsolute(relativeCheck)) continue;
+    try {
+      const code = await fs.readFile(absolute, "utf8");
+      if (code.trim() && code.length <= 12000)
+        examples.push({ path: file, title: path.posix.basename(file), code });
+    } catch {
+      // The main revision remains usable if an optional lesson example is absent.
+    }
+  }
+  return examples;
+}
 
 await fs.mkdir(outputDir, { recursive: true });
 const raw = await fs.readFile(manifestPath, "utf8");
@@ -223,6 +253,12 @@ for (const track of manifest.tracks) {
           )
           .map((f) => f.replaceAll("\\", "/"))
       : [];
+    const sourceExamples = await loadSourceExamples(
+      track.id,
+      rel,
+      guideTitle,
+      sourceFiles,
+    );
     const revision = {
       id: revisionId,
       title:
@@ -235,6 +271,7 @@ for (const track of manifest.tracks) {
       status: coverage,
       originalStatus: mod.status || "Available",
       sourceFiles,
+      sourceExamples,
       learningGuide,
     };
     revisions.push(revision);
@@ -245,6 +282,7 @@ for (const track of manifest.tracks) {
       status: coverage,
       revisionIds: [revisionId],
       sourceFiles,
+      sourceExamples,
       learningGuide,
       order: modules.length + 1,
     };

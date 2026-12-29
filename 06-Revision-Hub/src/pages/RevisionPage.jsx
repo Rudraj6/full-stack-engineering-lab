@@ -41,6 +41,39 @@ function makeSlug(text) {
     .replace(/[^\p{L}\p{N}\s-]/gu, "")
     .replace(/\s+/g, "-");
 }
+function explainCode(code, lang) {
+  const notes = [];
+  if (/app\.(get|post|put|patch|delete)\s*\(/i.test(code))
+    notes.push("Express route HTTP method aur URL ko handler se jodti hai; handler request le kar response bhejta hai.");
+  if (/req\.params|req\.query|req\.body/.test(code))
+    notes.push("req.params path value, req.query URL filters, aur req.body submitted data deta hai.");
+  if (/express\.json\s*\(/.test(code))
+    notes.push("JSON middleware request body parse karke route ko req.body deta hai; ise routes se pehle register karo.");
+  if (/\b(fs|readFile|writeFile|createReadStream|createWriteStream)\b/.test(code))
+    notes.push("Filesystem operation file/data ko read ya write karti hai; async version mein failure ko handle karna zaroori hai.");
+  if (/createServer\s*\(/.test(code))
+    notes.push("Server request receive karta, response prepare karta, aur listen call par port accept karna shuru karta hai.");
+  if (/\basync\b|\bawait\b|Promise\./.test(code))
+    notes.push("Async result ka wait Promise/await se hota hai; rejection/error path bhi check karo.");
+  if (/\.map\s*\(/.test(code))
+    notes.push("map har item ko transform karke naya result array deta hai; React mein aksar isi se repeated UI banti hai.");
+  if (/useState\s*\(/.test(code))
+    notes.push("useState current value aur setter deta hai; setter ke baad React UI ko dobara render karta hai.");
+  if (/useEffect\s*\(/.test(code))
+    notes.push("useEffect render ke baad side effect chalata hai; dependency list aur cleanup uska lifecycle control karte hain.");
+  if (/document\.getElementById|addEventListener/.test(code))
+    notes.push("Ye browser DOM ko directly select/update ya event listener attach karta hai.");
+  if (/\bfunction\s+[A-Z]\w*|const\s+[A-Z]\w*\s*=/.test(code) && /<[A-Za-z][\s\S]*>/.test(code))
+    notes.push("Capital-letter function UI component hai; uska JSX return batata hai ki screen par kya dikhna chahiye.");
+  if (/display\s*:\s*(flex|grid)/.test(code))
+    notes.push("display layout mode set karta hai; flex ek direction mein items arrange karta, grid rows/columns define karta.");
+  if (/<form|<label|<input/i.test(code))
+    notes.push("Form markup user input collect karta hai; label ko input se connect karke validation/submit flow add karo.");
+  if (/npm\s+(run|install)|node\s+\w/.test(code))
+    notes.push("Command terminal mein chalta hai; package script ya file execute karke uska output/exit status check karo.");
+  if (notes.length) return notes.join(" ");
+  return `${lang.toUpperCase()} snippet ko upar wale concept ke context mein padho: input/value identify karo, phir main operation aur returned/output value dekho.`;
+}
 function CodeBlock({ children, className = "" }) {
   const [copied, setCopied] = useState(false);
   const lang = /language-([\w-]+)/.exec(className)?.[1] || "text";
@@ -80,6 +113,10 @@ function CodeBlock({ children, className = "" }) {
       >
         {code}
       </SyntaxHighlighter>
+      <div className="code-explanation">
+        <strong>Code ka idea</strong>
+        <p>{explainCode(code, lang)}</p>
+      </div>
     </div>
   );
 }
@@ -338,6 +375,25 @@ export default function RevisionPage() {
               </a>
             </p>
           </article>
+        )}
+        {r.sourceExamples?.length > 0 && (
+          <section className="lesson-examples">
+            <header>
+              <span className="eyebrow">ORIGINAL LESSON CODE</span>
+              <h2>Is module mein use hua code</h2>
+              <p>Yeh examples isi module ki source files se aaye hain. Har snippet ke neeche uska simple purpose diya hai.</p>
+            </header>
+            {r.sourceExamples.map((example) => {
+              const ext = example.path.split(".").pop().toLowerCase();
+              const language = ext === "jsx" ? "jsx" : ext === "js" ? "javascript" : ext;
+              return (
+                <section className="lesson-example-card" key={example.path}>
+                  <h3>{example.title}</h3>
+                  <CodeBlock className={`language-${language}`}>{example.code}</CodeBlock>
+                </section>
+              );
+            })}
+          </section>
         )}
         <footer className="revision-pagination">
           {i > 0 ? (

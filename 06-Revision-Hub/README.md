@@ -44,9 +44,9 @@ The normalized index includes track, module, revision ID, title, format, reposit
 4. Run `npm run sync:content` and confirm the new entry is reported.
 5. Run `npm run build` before committing.
 
-For `REVISION.md` entries, the module title is shown as the revision title. Individual JavaScript topic filenames become revision titles. JSX files are syntax-highlighted source pages; they are not dynamically imported.
+For `REVISION.md` entries, the module title is shown as the revision title. Individual JavaScript topic filenames become revision titles. React JSX revision files are parsed into topic cards with the original focused snippets, key terms, interview questions and quick summary. Lesson source files linked by the manifest are also shown as separate syntax-highlighted examples with an explanation. Markdown code blocks and JavaScript demonstrations receive the same short code-purpose explanation.
 
-Every reader page shows a quick Hinglish explanation card before the original notes or code: what the concept means, why it exists, a practical application, and a concise interview-ready explanation. The original revision content remains below it for deeper study.
+Every reader page shows a quick Hinglish explanation card before the original notes or code: what the concept means, why it exists, a practical application, and a concise interview-ready explanation. Code snippets keep their source and get a short purpose/execution note beneath them. Related lesson examples are included from safe, repository-relative source paths; `.env`, dependency, and Git folders are excluded by the synchronizer.
 
 ## Deployment on Vercel
 

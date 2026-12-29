@@ -2269,6 +2269,46 @@ td {
   margin: 0;
   line-height: 1.65;
 }
+.code-explanation {
+  padding: 13px 18px 15px;
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--text);
+}
+.code-explanation strong {
+  color: var(--accent);
+  font-size: 12px;
+}
+.code-explanation p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.lesson-examples {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+.lesson-examples > header,
+.lesson-example-card {
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.lesson-examples > header h2 {
+  margin: 7px 0;
+  font-size: 20px;
+}
+.lesson-examples > header p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.lesson-example-card h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
 :root[data-theme="dark"] .search-filters {
   border-color: #2a353e;
 }
