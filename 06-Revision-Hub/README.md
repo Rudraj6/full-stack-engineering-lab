@@ -40,10 +40,13 @@ The normalized index includes track, module, revision ID, title, format, reposit
 
 1. Add a real Markdown (`.md`), React JSX (`.jsx`), or JavaScript (`.js`) revision file to the learning workspace.
 2. Add a manifest module entry with a repository-relative `path`, a title and source file references. Keep paths relative; do not include credentials.
-3. Run `npm run sync:content` and confirm the new entry is reported.
-4. Run `npm run build` before committing.
+3. Add a matching guide entry to `src/data/revision-guides.json` under the track and normalized topic key. Give `what`, `why`, `example`, and `interview` values in easy Roman Hindi/Hinglish; keep technical terms and the interview answer accurate. The build intentionally fails if this guide is missing.
+4. Run `npm run sync:content` and confirm the new entry is reported.
+5. Run `npm run build` before committing.
 
 For `REVISION.md` entries, the module title is shown as the revision title. Individual JavaScript topic filenames become revision titles. JSX files are syntax-highlighted source pages; they are not dynamically imported.
+
+Every reader page shows a quick Hinglish explanation card before the original notes or code: what the concept means, why it exists, a practical application, and a concise interview-ready explanation. The original revision content remains below it for deeper study.
 
 ## Deployment on Vercel
 

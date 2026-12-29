@@ -175,6 +175,7 @@ export default function RevisionPage() {
       </main>
     );
   const track = tracks.find((t) => t.id === r.trackId);
+  const learningGuide = r.learningGuide || r.module?.learningGuide;
   const list = revisions.filter((x) => x.trackId === r.trackId);
   const i = list.findIndex((x) => x.id === r.id);
   const saved = bookmarks.includes(r.id);
@@ -234,7 +235,11 @@ export default function RevisionPage() {
           <div className="revision-heading-meta">
             <span className="eyebrow">{track?.title}</span>
             <span className={`format-pill format-${r.format}`}>
-              {r.format === "md" ? "MARKDOWN REVISION" : "REACT SOURCE PAGE"}
+              {r.format === "md"
+                ? "MARKDOWN REVISION"
+                : r.format === "jsx"
+                  ? "REACT SOURCE PAGE"
+                  : "CODE EXAMPLE"}
             </span>
           </div>
           <h1>{r.title}</h1>
@@ -253,6 +258,35 @@ export default function RevisionPage() {
             </button>
           </div>
         </header>
+        {learningGuide && (
+          <section
+            className="learning-guide"
+            aria-labelledby="learning-guide-title"
+          >
+            <div className="learning-guide-heading">
+              <span className="eyebrow">PEHLE SIMPLE SAMAJHO · HINGLISH</span>
+              <span className="guide-language">
+                Roman Hinglish · interview-ready
+              </span>
+            </div>
+            <h2 id="learning-guide-title">{r.title} kya hai?</h2>
+            <p className="guide-what">{learningGuide.what}</p>
+            <div className="guide-grid">
+              <section>
+                <h3>Ye kyun use hota hai?</h3>
+                <p>{learningGuide.why}</p>
+              </section>
+              <section>
+                <h3>App mein kahan kaam aayega?</h3>
+                <p>{learningGuide.example}</p>
+              </section>
+            </div>
+            <div className="guide-interview">
+              <span className="eyebrow">INTERVIEW MEIN AISE BOLO</span>
+              <p>{learningGuide.interview}</p>
+            </div>
+          </section>
+        )}
         {r.status === "partial" && (
           <div className="coverage-callout">
             <span>!</span>

@@ -10,6 +10,8 @@ The build-time synchronizer reads the root manifest and copied **81** revision d
 
 Markdown files render as notes. Existing JSX revision pages remain untouched and are shown as syntax-highlighted source with links to their original files. JavaScript revision files are also shown as code. Manifest entries whose generated Markdown uses the shared source-list scaffold are labeled **Partial**. The report created earlier records that those notes need richer module-specific teaching explanations. CSS and Tailwind lesson files were absent from the inspected workspace.
 
+Every module now has a short, source-aware Hinglish learning card in `src/data/revision-guides.json`: what the topic means, why it is used, a practical application, and an interview-ready answer. The synchronizer refuses to build when any manifest module lacks a guide. The card appears above the original Markdown or code so the quick explanation and deeper source material stay together.
+
 ## 3. Dashboard features
 
 - Persistent desktop sidebar and mobile drawer; routes for overview, track, module, revision, bookmarks, recently viewed, and 404.
@@ -18,12 +20,15 @@ Markdown files render as notes. Existing JSX revision pages remain untouched and
 - Markdown reader with generated heading navigation, GFM tables, sanitized rendering, syntax-highlighted code, copy buttons, source links, previous/next items, and bookmarks.
 - Browser-local bookmarks, recent history, and theme preference.
 - Responsive layouts and visible partial coverage states.
+- Roman Hindi/Hinglish concept, use-case, real-application and interview explanation on all 62 modules (also inherited by their 81 revision/code entries).
 
 ## 4. Build and validation
 
 - Dependency installation completed with `npm install`.
 - `npm run sync:content` passed: 81 revision content files, five tracks, and 62 normalized modules.
+- All 81 normalized revision entries resolve to a Hinglish learning guide; no guide entries are missing.
 - `npm run build` passed after registering only supported Prism grammars; the previous large-chunk warning was removed.
+- Browser checked JavaScript Variables, Node.js fundamentals and React fundamentals cards; titles, topic explanation, use-case and interview response rendered as expected with no console errors on those routes.
 - A dependency audit was attempted but the npm audit endpoint was unreachable from this environment. npm install reported seven vulnerabilities (five moderate, one high, one critical); transitive details could not be fetched.
 - No dedicated lint script is configured. Browser checks passed for overview and track navigation, Markdown reader, JSX/JS code presentation, filtered search, bookmarks across refresh, recent history, code copy, dark theme, mobile drawer, nested-route refresh, and 404 handling.
 - Missing-content behavior is implemented in the sync script and reader, but no deliberately missing manifest item was used to test its failure path.

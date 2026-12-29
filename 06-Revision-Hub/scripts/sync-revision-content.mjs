@@ -7,6 +7,7 @@ const hubDir = path.resolve(appDir, "..");
 const repoRoot = path.resolve(hubDir, "..");
 const manifestPath = path.join(repoRoot, "revision-manifest.json");
 const outputDir = path.join(hubDir, "public", "content");
+const guidesPath = path.join(hubDir, "src", "data", "revision-guides.json");
 const allowedExtensions = new Set([".md", ".jsx", ".js"]);
 const trackMeta = {
   javascript: {
@@ -79,8 +80,19 @@ function titleFromPath(rel) {
     .trim()
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
+function humanizeTitle(value) {
+  return String(value)
+    .replace(/^\d+\s*[-—.]?\s*/, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\bNodejs\b/gi, "Node.js");
+}
 function formatFromPath(rel) {
   return path.posix.extname(rel).slice(1).toLowerCase();
+}
+function canonicalTopic(value) {
+  return slug(String(value).replace(/^\d+\s*[-—.]?\s*/, ""));
 }
 function sourceModulePath(trackId, module) {
   if (trackId === "javascript")
@@ -105,6 +117,14 @@ try {
   throw new Error(`Invalid revision-manifest.json: ${error.message}`);
 }
 assert(Array.isArray(manifest.tracks), "Manifest must contain a tracks array");
+let guides;
+try {
+  guides = JSON.parse(
+    (await fs.readFile(guidesPath, "utf8")).replace(/^\uFEFF/, ""),
+  );
+} catch (error) {
+  throw new Error(`Invalid revision-guides.json: ${error.message}`);
+}
 const normalizedTracks = [];
 const copied = new Set();
 const errors = [];
@@ -180,6 +200,18 @@ for (const track of manifest.tracks) {
       track.id === "javascript"
         ? titleFromPath(rel)
         : String(mod.title || mod.id || "Untitled module");
+    const guideTitle =
+      track.id === "javascript"
+        ? titleFromPath(rel)
+        : humanizeTitle(moduleTitle);
+    const guideTopic = guideTitle;
+    const learningGuide = guides[track.id]?.[canonicalTopic(guideTopic)];
+    if (!learningGuide) {
+      errors.push(
+        `${track.id}/${guideTopic}: simple Hinglish guide is missing`,
+      );
+      continue;
+    }
     const sourceFiles = Array.isArray(mod.sourceFiles)
       ? mod.sourceFiles
           .filter(
@@ -193,15 +225,17 @@ for (const track of manifest.tracks) {
       : [];
     const revision = {
       id: revisionId,
-      title: /^revision\.md$/i.test(path.posix.basename(rel))
-        ? moduleTitle
-        : titleFromPath(rel) || moduleTitle,
+      title:
+        ext === "jsx" || /^revision\.md$/i.test(path.posix.basename(rel))
+          ? guideTitle
+          : titleFromPath(rel) || guideTitle,
       format: ext,
       contentUrl: `/content/${contentFile}`,
       sourcePath: rel,
       status: coverage,
       originalStatus: mod.status || "Available",
       sourceFiles,
+      learningGuide,
     };
     revisions.push(revision);
     const moduleEntry = {
@@ -211,6 +245,7 @@ for (const track of manifest.tracks) {
       status: coverage,
       revisionIds: [revisionId],
       sourceFiles,
+      learningGuide,
       order: modules.length + 1,
     };
     modules.push(moduleEntry);

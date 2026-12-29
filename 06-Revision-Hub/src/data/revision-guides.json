@@ -1,0 +1,384 @@
+{
+  "javascript": {
+    "variables": {
+      "what": "Variable ek naam wala dabba hai jisme value rakhte hain. Lesson mein studentName, marks aur isPass alag values rakhte hain.",
+      "why": "Program ko value yaad rakhni, update karni aur baad mein use karni hoti hai. const ko reassign nahi karte; let ko kar sakte hain.",
+      "example": "Student ke marks 89 se badha kar pass status print karna isi lesson ka practical flow hai.",
+      "interview": "Variable ek named binding hai jo value ko program ke andar refer karne deta hai. const/let choice is baat par depend karti hai ki binding dobara assign hogi ya nahi."
+    },
+    "data-types": {
+      "what": "Data type batata hai value kis kind ki hai: string text, number hisaab, boolean true/false, aur object/array structured data.",
+      "why": "Type se pata chalta hai value par kaunsa operation sahi hai. '25' text hai, 25 number; dono ko jodne ka result alag ho sakta hai.",
+      "example": "Naam string, marks number, pass status boolean aur skills ki list array mein rakhte hain.",
+      "interview": "JavaScript ke primitive types string, number, boolean, undefined, null, bigint aur symbol hain. Object non-primitive values, jaise arrays, ko represent karta hai."
+    },
+    "type-conversion": {
+      "what": "Type conversion ek type ki value ko doosre type mein badalna hai; jaise input ka '25' string se number 25.",
+      "why": "Form input aksar text hota hai, lekin calculation se pehle number chahiye.",
+      "example": "Age input ko Number(...) se convert karo, phir valid range check karke hisaab karo.",
+      "interview": "Explicit conversion Number/String/Boolean se jaan-boojh kar hoti hai. Implicit coercion JS khud karti hai aur unexpected result de sakti hai."
+    },
+    "equality": {
+      "what": "== values compare karte waqt type badal sakta hai; === type aur value dono compare karta hai.",
+      "why": "Hidden conversion ki wajah se condition galat branch le sakti hai.",
+      "example": "'25' aur 25 compare karne se pehle input ko number banao, phir === use karo.",
+      "interview": "Main aam taur par === use karta hoon kyunki type coercion hidden nahi hoti. == ka behavior samajh kar hi use karna chahiye."
+    },
+    "truthy-falsy": {
+      "what": "Condition mein JS value ko boolean jaisa dekhti hai. 0, empty string, null, undefined, NaN aur false falsy hain; [] aur {} truthy hain.",
+      "why": "Short conditions likhne mein useful, par empty array truthy hone se confusion ho sakta hai.",
+      "example": "Empty search string ko check karo; empty array ke liye list.length === 0 check karo.",
+      "interview": "Truthy/falsy boolean context ka JS behavior hai. Exact emptiness chahiye to type ya length explicitly check karta hoon."
+    },
+    "function": {
+      "what": "Function reusable kaam ka block hai. Parameters input lete hain aur return result bahar deta hai.",
+      "why": "Same logic baar-baar copy karne ke bajay alag inputs par dobara chalate hain.",
+      "example": "calculateTotal(price, quantity) jaise function se cart total nikal sakte hain.",
+      "interview": "Function behavior ko reusable unit banata hai. Call karne par execution hoti hai; arguments parameters ko values dete hain."
+    },
+    "scope-hoisting": {
+      "what": "Scope batata hai variable kahan available hai. Hoisting declaration setup ka behavior hai, har variable ko pehle use karne ki permission nahi.",
+      "why": "Out-of-scope variable aur initialization se pehle access wale errors samajhne ke liye.",
+      "example": "Temporary value function ke andar rakho taaki woh baaki program ko affect na kare.",
+      "interview": "let/const block-scoped hain aur initialization se pehle TDZ mein rehte hain. var function-scoped hai; hoisting literal code movement nahi."
+    },
+    "hoisting": {
+      "what": "Execution se pehle JS scope bindings set up karti hai. Function declaration pehle call ho sakti; let/const initialization se pehle nahi.",
+      "why": "Declaration order se aane wale undefined aur ReferenceError ko samajhne ke liye.",
+      "example": "Function call se pehle declare ho sakta hai; let/const ko use karne se pehle initialize karo.",
+      "interview": "Hoisting environment setup hai. var undefined se initialize hota hai; let/const temporal dead zone mein rehte hain."
+    },
+    "conditional-loops": {
+      "what": "if/else decision leta hai; loop items ya condition ke liye kaam repeat karta hai.",
+      "why": "User choice handle karne aur list ke har item par action karne ke liye.",
+      "example": "Marks ki list par loop chalao aur if se pass/fail count karo.",
+      "interview": "Condition control flow choose karti hai. Loop mein start, stop condition aur update sahi hon warna infinite loop ho sakta hai."
+    },
+    "arrays": {
+      "what": "Array ordered list hai; item index se milta hai aur counting 0 se shuru hoti hai.",
+      "why": "Related items ko order mein rakhne aur iterate karne ke liye.",
+      "example": "Skills ya products ko array mein rakho; index 0 pehla item hota hai.",
+      "interview": "Array indexed collection hai. Length item count hai, aur last valid index length - 1."
+    },
+    "objects": {
+      "what": "Object key-value pairs ka record hai, jisme ek entity ki related properties saath hoti hain.",
+      "why": "User/product jaisi real cheez ko clear shape mein represent karne ke liye.",
+      "example": "student object mein name, age aur marks ko ek record mein rakho.",
+      "interview": "Object properties ko key se access karte hain. Known key ke liye dot notation, dynamic key ke liye bracket notation."
+    },
+    "strings-numbers": {
+      "what": "String text hai; number calculation ke liye. JS number integers aur decimal values dono rakhta hai.",
+      "why": "Text format aur numeric hisaab alag kaam hain, isliye correct type chahiye.",
+      "example": "Price ko number mein badal kar total nikalo, phir template literal se message banao.",
+      "interview": "String text sequence hai. Number floating-point hota hai, isliye decimal precision aur invalid input handle karna chahiye."
+    },
+    "destructuring-spread": {
+      "what": "Destructuring object/array se values naam de kar nikalta hai. Spread ... values ko expand ya shallow copy karta hai.",
+      "why": "Nested data readable banana aur old data se naya array/object banana easy hota hai.",
+      "example": "const {name}=student; aur [...skills, newSkill] se updated list banao.",
+      "interview": "Destructuring shape se values bind karta hai; spread shallow copy hai, deep clone nahi."
+    },
+    "callbacks": {
+      "what": "Callback woh function hai jo doosre function ko diya jaata hai aur baad mein chalaya jaata hai.",
+      "why": "Event, timer ya array operation ke baad apna kaam karne ke liye.",
+      "example": "Button click handler callback hai; forEach ko item process karne ka callback dete hain.",
+      "interview": "Callback function ko doosre code ke through specified waqt par invoke kiya jaata hai. Async callbacks mein errors aur nesting handle karni hoti hai."
+    },
+    "promises-asynchronous": {
+      "what": "Promise future result hai: pending, fulfilled ya rejected. Async kaam ke wait mein JS doosra kaam kar sakti hai.",
+      "why": "Network/file jaise slow kaam ka result aur error sambhalne ke liye.",
+      "example": "fetch ka result await karo; failure par catch ya try/catch se handle karo.",
+      "interview": "Promise async operation ka eventual outcome hai. async function promise return karta hai; await result ko sequence mein handle karne deta hai."
+    },
+    "javascript-error-handling-debugging": {
+      "what": "Error handling failure ko controlled banata; debugging us failure ka cause dhoondhti hai.",
+      "why": "App ko crash ya confusing output ke bajay samajhne layak failure dene ke liye.",
+      "example": "Input validate karo, risky operation try/catch mein rakho aur stack trace inspect karo.",
+      "interview": "Error ko hide nahi karta: reproduce, stack/input inspect, smallest failing path isolate, fix verify."
+    },
+    "this-call-apply-bind": {
+      "what": "this current receiver/context hai. call/apply function turant chalate; bind baad ke liye function banata hai.",
+      "why": "Method ko doosre object ke data ke saath ya callback mein fixed context ke saath chalane ke liye.",
+      "example": "greet.bind(user) se callback ke liye this ko user set karo.",
+      "interview": "this call-site se decide hota hai; arrow function lexical this leti hai. call/apply invoke karte, bind invocation defer karta hai."
+    },
+    "closure": {
+      "what": "Inner function outer scope ke variables yaad rakhta hai, chahe outer function return kar chuka ho.",
+      "why": "Private state aur configured reusable function banane ke liye.",
+      "example": "createCounter count ko andar rakhe aur increment function return kare.",
+      "interview": "Closure function aur uska lexical environment hai. Private state deta hai, lekin retained references memory hold kar sakte hain."
+    },
+    "prototypes-and-inheritance": {
+      "what": "Object property na mile to JS prototype chain mein lookup karti hai. Inheritance shared behavior reuse karta hai.",
+      "why": "Related objects mein same behavior baar-baar copy na karna pade.",
+      "example": "Common formatter method prototype par rakho, har record mein function duplicate mat karo.",
+      "interview": "Lookup object se prototype chain tak jaati hai. class syntax isi prototype mechanism ka abstraction hai."
+    },
+    "advanced-array-methods": {
+      "what": "map har item ko badalta, filter matching items rakhta, reduce sabko ek result mein jodta, find pehla match deta.",
+      "why": "List processing ka intent clear rakhne ke liye.",
+      "example": "products.filter(inStock).map(toCardData) se visible product cards banao.",
+      "interview": "map per input output, filter subset aur reduce accumulator deta hai. Side effects ke liye forEach clearer ho sakta hai."
+    },
+    "js-objects-destructuring": {
+      "what": "Object destructuring keys se local variables banata hai; nested destructuring andar ki property tak pahunchta hai.",
+      "why": "Props/config ke kaam ke fields readable tareeke se nikalne ke liye.",
+      "example": "customer ke address se city nikaalo; nested value missing ho sakti hai isliye guard/default do.",
+      "interview": "Destructuring property values bind karta hai; rename/default possible hain, nested access ko missing data se guard karna chahiye."
+    },
+    "javascript-modules": {
+      "what": "Module code ko files mein baantta hai. Ek file export karti hai; app doosri file se import/require karti hai.",
+      "why": "Calculator, user logic aur app entry ko separate aur reusable rakhne ke liye.",
+      "example": "calculator.js function export kare aur app.js us function ko import karke call kare.",
+      "interview": "Module boundaries dependencies explicit karti hain. CommonJS aur ES modules mein se project config ke mutabik consistent format rakho."
+    }
+  },
+  "node": {
+    "node-js-fundamental": {
+      "what": "Node.js browser ke bahar JavaScript chalane wala runtime hai. V8 code chalata; Node server/filesystem APIs deta hai.",
+      "why": "Backend, CLI, files aur network server ke liye browser ke bina JS chalti hai.",
+      "example": "Lesson process.version aur process.platform print karta; document browser ka object hai, Node ka built-in nahi.",
+      "interview": "JavaScript language hai, Node runtime. Node V8 ke saath server-side APIs provide karta hai."
+    },
+    "node-js-lab": {
+      "what": "npm packages aur scripts manage karta; package.json project ki scripts aur dependencies batata hai.",
+      "why": "Project setup repeatable rakhne aur dependency record karne ke liye.",
+      "example": "npm run dev package.json ka dev script chalata; lockfile exact resolved versions rakhta hai.",
+      "interview": "package.json declared metadata/dependencies rakhta, package-lock reproducible resolved dependency tree lock karta hai."
+    },
+    "modules-practice": {
+      "what": "CommonJS aur ES module dono files ke beech code export/import karte hain.",
+      "why": "App, math aur user logic ko alag files mein organize karne ke liye.",
+      "example": "math.js export kare aur index.js required/import karke function chalaye.",
+      "interview": "require/module.exports CommonJS hai; import/export ESM. Runtime/package config ke saath module format match hona chahiye."
+    },
+    "built-in-modules": {
+      "what": "Node built-ins, jaise path, os aur fs, runtime ke saath aate hain; alag package install nahi chahiye.",
+      "why": "OS, path aur file ka standard kaam tested APIs se karne ke liye.",
+      "example": "Path join karne ko path.join use karo; slash string manually jodna OS par brittle hota hai.",
+      "interview": "Built-in APIs Node standard library hain. Sync ya async variant chunne ka event-loop par asar samjho."
+    },
+    "file-system": {
+      "what": "File-system API file read, write, append aur inspect karti hai.",
+      "why": "Server config, upload ya local file data ke saath kaam kar sakta hai.",
+      "example": "Lesson ke read/write flow mein sahi path do aur async error handle karo.",
+      "interview": "fs.promises promise-based file operations deta; badi file ke liye stream memory efficient ho sakti hai."
+    },
+    "environment-variables": {
+      "what": "Environment variable runtime configuration hai, jise Node `process.env` se read karta hai.",
+      "why": "Port aur secrets code mein hardcode/commit kiye bina alag environments configure karne ke liye.",
+      "example": "PORT env se lo aur default rakho; real secrets Git ya logs mein mat daalo.",
+      "interview": "Env vars runtime config hain, secret manager ka replacement nahi. Required values validate aur secret exposure avoid karo."
+    },
+    "json": {
+      "what": "JSON systems ke beech data ka text format hai; parse text ko JS value aur stringify JS value ko JSON text banata hai.",
+      "why": "API payload aur configuration exchange karne ke liye.",
+      "example": "JSON.parse se file/API text object banta; invalid JSON parse error de sakta hai.",
+      "interview": "JSON text format hai, JS object nahi. Keys quoted; functions aur undefined JSON mein represent nahi hote."
+    },
+    "debugging-and-error-handling": {
+      "what": "Node failure throw, rejected promise ya callback error ho sakti; debugging stack aur inputs se root cause dhoondhti hai.",
+      "why": "Server issue ko identify karke request/process ko safely handle karne ke liye.",
+      "example": "await ko try/catch mein rakho aur test ka failing input/stack line check karo.",
+      "interview": "Async error ko await ke try/catch ya promise catch se handle karta hoon; unhandled rejection ignore nahi karta."
+    },
+    "buffers-and-streams": {
+      "what": "Buffer raw bytes rakhta; stream data chunks mein bhejti, poori file memory mein laane ki zaroorat kam hoti.",
+      "why": "Image, file aur network byte data efficiently process karne ke liye.",
+      "example": "Badi file read stream ko response/write stream se pipe karo.",
+      "interview": "Buffer bytes ka block, stream incremental flow abstraction hai. Backpressure producer ko consumer speed se coordinate karti."
+    },
+    "build-a-small-node-js-application": {
+      "what": "Task-manager module input, task data aur operations ko ek chhote runnable app mein jodta.",
+      "why": "Alag concepts ko actual app flow mein dekhne ke liye.",
+      "example": "Task add/list/update/delete logic ko focused functions mein rakho; source mein storage approach follow karo.",
+      "interview": "Mini app mein data model aur operations define karke input validation, persistence aur error paths alag rakhta hoon."
+    },
+    "asynchronous-javascript-in-node": {
+      "what": "Async I/O ke wait mein Node event loop doosra kaam chala sakta; promise/await result handle karta hai.",
+      "why": "File/network wait ke dauran server ko block na karne ke liye.",
+      "example": "Promise await karke failure try/catch karo; CPU-heavy sync kaam phir bhi event loop rok sakta hai.",
+      "interview": "Node async I/O continuations event loop se schedule karta. CPU-heavy synchronous code event loop block kar sakta hai."
+    },
+    "http-server-with-node-js": {
+      "what": "HTTP server request ka method/path dekhta aur status, headers, body ke saath response bhejta hai.",
+      "why": "Browser/client ko network par page ya API data dene ke liye.",
+      "example": "Incoming URL par response choose karo, status/body bhejo aur port par listen karo.",
+      "interview": "HTTP client-server request/response contract hai. Server method/path parse, status/header set, body send aur failures handle karta hai."
+    }
+  },
+  "express": {
+    "express-introduction-and-setup": {
+      "what": "Express Node HTTP server ke upar routes aur request-response helpers deta hai.",
+      "why": "Raw HTTP handling ke bajay route-based server banana simple hota hai.",
+      "example": "app.get('/about', handler) request le aur res.send response de; 404 status alag set karo.",
+      "interview": "Express Node ka web framework hai. Middleware aur routes request lifecycle mein execute hote hain."
+    },
+    "routes-and-http-methods": {
+      "what": "Route HTTP method aur URL ko handler se jodta. GET read, POST create, PUT/PATCH update, DELETE remove intent batate.",
+      "why": "Client ka request intent sahi server action tak pahunchane ke liye.",
+      "example": "GET /products list kare, POST /products naya product banaye.",
+      "interview": "Route method/path/handler ka mapping hai. HTTP semantics aur status code API contract predictable rakhte."
+    },
+    "request-response-and-route-parameters": {
+      "what": "req incoming request deta, res response bhejta. `:id` URL path se resource parameter leta.",
+      "why": "Specific item identify karke uska response dene ke liye.",
+      "example": "GET /users/:id mein req.params.id se user dhoondo; na mile to 404.",
+      "interview": "Route params identity, query params filtering, body submitted data ke liye hote hain."
+    },
+    "query-strings-and-request-body": {
+      "what": "Query string URL ke ? baad optional filter; request body submitted structured data rakhti hai.",
+      "why": "List filter/sort karne aur create/update fields bhejne ke liye.",
+      "example": "/products?category=book filter deta; POST JSON body express.json middleware parse karta.",
+      "interview": "Query URL-level optional controls, body payload hai. Dono validate karo aur sensitive data URL mein mat rakho."
+    },
+    "middleware-and-middleware-order": {
+      "what": "Middleware request aur route ke beech function hai; log, parse, auth ya control aage de sakta hai.",
+      "why": "Common request logic ko routes se pehle reusable pipeline mein rakhne ke liye.",
+      "example": "JSON parser pehle, auth baad mein, route last; next() na chale to request ruk sakti hai.",
+      "interview": "Middleware registration order mein chalti hai. next() aage deta; error middleware failure path handle karta."
+    },
+    "rest-api-design-and-status-codes": {
+      "what": "REST-style API resource URLs aur HTTP methods se kaam batati; status code outcome batata.",
+      "why": "Client ko consistent machine-readable contract dene ke liye.",
+      "example": "Create par 201, read par 200, invalid par 400, missing par 404, unexpected server error par 500.",
+      "interview": "HTTP status response class batata. Resource paths aur method semantics API predictable rakhte."
+    },
+    "controllers-and-project-structure": {
+      "what": "Controller request ki application logic sambhalta; route URL/method ko controller se connect karti.",
+      "why": "Route wiring aur actual behavior ko alag, readable files mein rakhne ke liye.",
+      "example": "Product route getProducts controller call kare; controller response/error contract follow kare.",
+      "interview": "Thin routes aur focused controllers separation of concerns dete aur logic testable banate."
+    },
+    "validation-and-sanitization": {
+      "what": "Validation rules check karti; sanitization input ko normalize ya unwanted content saaf karti.",
+      "why": "Invalid data persist hone aur unsafe input process hone se rokne ke liye.",
+      "example": "Product name trim, required fields aur price range validate karke hi save karo.",
+      "interview": "Server validation mandatory hai, client checks bypass ho sakte. Sanitization validation ka replacement nahi."
+    },
+    "centralized-error-handling": {
+      "what": "Central error middleware errors ko ek consistent response/log format mein badalta.",
+      "why": "Har route mein duplicate error-response code likhne se bachne ke liye.",
+      "example": "Controller next(error) kare; final middleware safe status aur message return kare.",
+      "interview": "Express error middleware signature err, req, res, next hai aur normal routes ke baad register hota hai."
+    },
+    "authentication-and-authorization": {
+      "what": "Authentication user kaun hai verify karti; authorization check karti ki user ko ye action allowed hai ya nahi.",
+      "why": "Protected route ko identity aur permissions ke basis par control karne ke liye.",
+      "example": "Source bcrypt se password compare aur JWT basics dikhata; login ke baad permission check alag rakho.",
+      "interview": "AuthN identity, AuthZ access decide. Password hash compare hota, plain password store nahi karna."
+    },
+    "cors-security-and-api-configuration": {
+      "what": "CORS browser ko cross-origin response padhne ki permission batata; security config headers/policies set karti.",
+      "why": "Frontend aur API alag origin par ho to intended browser requests allow karne ke liye.",
+      "example": "Allowed origin explicitly set karo; credential use mein wildcard origin avoid karo.",
+      "interview": "CORS browser-enforced policy hai, authentication nahi. Server allowed origins/methods/headers specify karta."
+    },
+    "complete-rest-api": {
+      "what": "Complete API task resource ke liye route, controller, validation, auth aur error middleware jodti.",
+      "why": "Ek request se response tak end-to-end backend flow revise karne ke liye.",
+      "example": "Task create/list/update/delete mein validate, controller call aur correct status/body return karo.",
+      "interview": "Request middleware se route/controller tak jaati, resource logic chalti, phir status/body aata. Validation/error contract consistent hona chahiye."
+    }
+  },
+  "react": {
+    "react-fundamentals-and-how-react-works": {
+      "what": "React components ki tree se UI describe karta. Props/state badle to React zaroori UI update karta.",
+      "why": "Reusable interface ko data ke hisaab se build aur maintain karne ke liye.",
+      "example": "Portfolio ko Header, Hero, JobSection aur Footer components mein todna.",
+      "interview": "React declarative UI library hai: state batata UI kaisa ho; React changes reconcile karke DOM update karta."
+    },
+    "vite-and-jsx": {
+      "what": "JSX JavaScript ke andar markup-jaisi UI syntax hai; Vite dev server aur production build tool hai.",
+      "why": "Component UI readable likhne aur fast development/build ke liye.",
+      "example": "JSX expression `{value}` se render karo; Vite entry main.jsx app ko page mein mount karti.",
+      "interview": "JSX compile hokar React elements banta. Vite dev server aur production bundle provide karta."
+    },
+    "components-and-composition": {
+      "what": "Component UI ka reusable piece; composition chhote pieces jod kar page banana.",
+      "why": "Har section ka role clear rahe aur page easy update ho.",
+      "example": "PortfolioLayout Header, MainContent aur Footer ko isi order mein render karta.",
+      "interview": "Focused components ko tree mein compose karke larger interface banate hain."
+    },
+    "props-and-one-way-data-flow": {
+      "what": "Props parent se child ko input hain; child props ko direct change nahi karta.",
+      "why": "Same card ko alag student/project data ke saath reuse karne ke liye.",
+      "example": "ProjectCard name aur technology props le; updated data parent se bhejo.",
+      "interview": "Props read-only inputs hain. Parent data own karke children ko deta; callback child action parent tak bhejta."
+    },
+    "events-and-conditional-rendering": {
+      "what": "Event handler click/input ka response; conditional rendering condition ke hisaab se UI dikhati.",
+      "why": "User action aur state se interface interactive hota.",
+      "example": "Button click se menu state toggle karo, phir isOpen par menu render karo.",
+      "interview": "Handler ko function reference dete, call result nahi. Condition se required UI branch render hoti."
+    },
+    "lists-and-keys": {
+      "what": "Array map se repeated UI banti; key sibling item ki stable identity batati.",
+      "why": "Collection dikhane aur update ke waqt sahi item pehchanne ke liye.",
+      "example": "Products.map se card banao aur product.id ko key rakho.",
+      "interview": "Key reconciliation mein identity hai. Mutable/reordered list mein array index key bugs la sakti hai."
+    },
+    "usestate-and-state-updates": {
+      "what": "useState component mein changing value aur usko set karne wala function deta.",
+      "why": "Click/input ke baad UI ko naye data ke saath render karne ke liye.",
+      "example": "Counter ke liye setCount(c => c + 1) previous state par safe update deta.",
+      "interview": "State renders ke beech persist hoti. Setter rerender schedule karta; functional updater latest queued value leta."
+    },
+    "forms-and-controlled-inputs": {
+      "what": "Controlled input ka value React state se aata aur onChange state update karta.",
+      "why": "Input validate aur submit karne se pehle current value control karne ke liye.",
+      "example": "Name field mein value={name}, onChange se setName, submit par required check.",
+      "interview": "Controlled form mein React source of truth hai aur input display state ke saath sync rehta."
+    },
+    "useeffect-and-side-effects": {
+      "what": "useEffect render ke baad external system se sync ka side effect karta; dependencies re-run batati hain.",
+      "why": "Timer, subscription ya document title jaise render ke bahar ke kaam ke liye.",
+      "example": "Listener effect mein add karo aur cleanup function mein remove karo.",
+      "interview": "Dependencies badalne par effect re-run; cleanup pehle chalta. Sirf derived value ke liye effect avoid karo."
+    },
+    "api-fetching-and-loading": {
+      "what": "API fetch server data laata; UI loading, success, empty aur error situation dikhati.",
+      "why": "Backend data ko display karne aur wait/failure samjhane ke liye.",
+      "example": "Request start par loading, response.ok check, catch mein error aur finally mein loading false.",
+      "interview": "fetch promise deta. Response status check, JSON parse, failure aur stale/unmounted response handle karni chahiye."
+    },
+    "lifting-state-up": {
+      "what": "Shared state ko sibling components ke common parent mein le jaana lifting state up hai.",
+      "why": "Dono components ko same value par sync rakhne ke liye.",
+      "example": "Parent query rakhe; search input update kare aur list child us query se filter ho.",
+      "interview": "Nearest common ancestor single source of truth rakhta; children props/callbacks se state use/update karte."
+    },
+    "useref-and-dom-references": {
+      "what": "useRef ka current value renders ke beech rehta aur change se rerender nahi hota; DOM node bhi pakad sakta.",
+      "why": "Input focus, timer id ya render se alag mutable value ke liye.",
+      "example": "Button click par inputRef.current.focus() se field focus karao.",
+      "interview": "useRef persistent mutable box hai, UI update trigger nahi karta. UI-driving data state mein rakho."
+    },
+    "usecontext-and-context-api": {
+      "what": "Context Provider se nested components tak shared value deta, har layer par props pass nahi karne padte.",
+      "why": "Theme ya user jaise broadly shared data ke liye.",
+      "example": "UserProvider current user ko Dashboard aur Profile dono tak pahunchaye.",
+      "interview": "Context prop drilling kam karta; provider value change consumers rerender kara sakta, isliye har state context mein mat rakho."
+    },
+    "custom-hooks": {
+      "what": "Custom hook use se shuru function hai jo reusable stateful logic ko component se alag rakhta.",
+      "why": "Same counter/title/window-size logic ko copy-paste se bachane ke liye.",
+      "example": "useCounter increment/decrement logic dono counter components ko de sakta hai.",
+      "interview": "Custom hook logic reuse karta, alag component instances ka state automatically share nahi karta. Hook rules follow karo."
+    },
+    "react-router-and-mini-application": {
+      "what": "React Router URL ko page component se map aur client-side navigation deta.",
+      "why": "Multiple screens ke shareable links aur bina full reload navigation ke liye.",
+      "example": "/products/:id se param lo; unmatched URL par NotFound dikhayo.",
+      "interview": "Router URL match karke route element render karta. SPA hosting par nested refresh ke liye index.html fallback chahiye."
+    }
+  },
+  "frontend": {
+    "html-fundamentals": {
+      "what": "HTML page ka content aur meaning define karta: header, nav, main, section, article aur form.",
+      "why": "Browser/assistive tools ko content ka role samjhane aur accessible page banane ke liye.",
+      "example": "Lesson portfolio mein nav, main ke andar hackathon article, registration form aur footer hai; label ka for input id se match hona chahiye.",
+      "interview": "HTML structure/semantics deta, CSS presentation aur JS behavior. Semantic landmarks accessibility aur navigation support karte."
+    }
+  }
+}
